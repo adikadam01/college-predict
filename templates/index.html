@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}JEE / CET Prediction{% endblock %}
+
+{% block content %}
+<style>
+  /* Full-screen wrapper */
+  .jee-form-wrapper {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Top align, not center */
+    padding-top: 80px; /* 👈 Enough space below navbar */
+  }
+
+  /* Form box */
+  .jee-form-container {
+    width: 100%;
+    max-width: 550px; /* You can increase if needed */
+    max-height: 80vh; /* 👈 Limits height so it doesn't overflow */
+    background-color: rgba(255, 254, 254, 0.297);
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    overflow-y: auto; /* Scroll if content is too much */
+  }
+
+  h2 {
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 20px;
+    color: bisque;
+  }
+
+  .btn-custom {
+    background-color: #FF5733;
+    color: white;
+    font-weight: bold;
+    border: none;
+  }
+
+  .btn-custom:hover {
+    background-color: #e14e2d;
+  }
+  .form-label {
+  font-size: 0.7rem; /* Label font size */
+  color: bisque;
+}
+
+.form-select {
+  font-size: 0.7rem; /* Dropdown font size */
+  color: black;
+}
+
+</style>
+
+<div class="jee-form-wrapper">
+  <div class="jee-form-container">
+    <h2>🎓 JEE / CET College Predictor</h2>
+    <form method="POST" action="/predict">
+      <div class="mb-3">
+        <label for="exam_type" class="form-label">Exam Type</label>
+        <select class="form-select" id="exam_type" name="exam_type" required>
+          {% for exam in exam_types %}
+          <option value="{{ exam }}">{{ exam }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="district" class="form-label">District</label>
+        <select class="form-select" id="district" name="district" required>
+          {% for dist in districts %}
+          <option value="{{ dist }}">{{ dist }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="seat_type" class="form-label">Seat Type</label>
+        <select class="form-select" id="seat_type" name="seat_type" required>
+          {% for seat in seat_types %}
+          <option value="{{ seat }}">{{ seat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="percentage" class="form-label">Your Percentage</label>
+        <input type="number" step="0.01" name="percentage" class="form-control" required />
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-custom">🔍 Find Colleges</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Recommendations</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #d4f1f4, #75e6da);
+            color: #222;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0b3d91;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px #fff;
+        }
+
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: #ffffffc4;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #189ab4;
+            color: white;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #acd2e3;
+        }
+
+        p {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #c0392b;
+            background-color: #fceae9;
+            padding: 15px 20px;
+            border-radius: 8px;
+            width: fit-content;
+            margin: 30px auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <h2>🎓 College Recommendations</h2>
+    {% if colleges %}
+    <table>
+        <tr>
+            <th>College Name</th>
+            <th>District</th>
+            <th>Branch</th>
+            <th>Seat Type</th>
+            <th>Cutoff (%)</th>
+        </tr>
+        {% for college in colleges %}
+        <tr>
+            <td>{{ college.college_name }}</td>
+            <td>{{ college.district }}</td>
+            <td>{{ college.branch }}</td>
+            <td>{{ college.seat_type }}</td>
+            <td>{{ "%.2f"|format(college.mean) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>⚠️ No matching colleges found.</p>
+    {% endif %}
+    
+</body>
+</html>
+    

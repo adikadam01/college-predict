@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}GATE Result{% endblock %}
+
+{% block content %}
+<style>
+  .result-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 80px;
+  }
+
+  .result-card {
+    background-color: rgba(255, 254, 254, 0.25);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    color: bisque;
+  }
+
+  .result-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .result-detail {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .success {
+    color: #28a745;
+    font-weight: bold;
+  }
+
+  .danger {
+    color: #dc3545;
+    font-weight: bold;
+  }
+</style>
+
+<div class="result-wrapper">
+  <div class="result-card">
+    <h2>🎯 GATE Eligibility Result</h2>
+    <div class="result-detail">
+      <p><strong>Branch:</strong> {{ result.branch }}</p>
+      <p><strong>Category:</strong> {{ result.category }}</p>
+      <p><strong>Your Marks:</strong> {{ result.marks }}</p>
+      <p><strong>Cutoff Marks:</strong> {{ result.cutoff }}</p>
+
+      {% if result.eligible %}
+        <p class="success">✅ Congratulations! You are eligible for this branch.</p>
+      {% else %}
+        <p class="danger">❌ Sorry, your marks are below the cutoff.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

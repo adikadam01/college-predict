@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Home - College Predictor{% endblock %}
+
+{% block content %}
+
+<!-- Home Section -->
+<section id="home" style="text-align: center; color: bisque; position: relative; z-index: 2;">
+  <div class="section-container">
+    <h1>Welcome to College Predictor</h1>
+    <p>Find the best college options based on your entrance exam score.</p>
+    <p>Scroll down to learn more or click "Exams" above to start predicting!</p>
+
+    <!-- Scroll Down Animation -->
+    <div class="main__action" style="margin-top: 150px;">
+      <a class="main__scroll" href="#about">
+        <div class="main__scroll-box">
+          <svg viewBox="0 0 24 24" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0h24v24H0z" fill="none"></path>
+            <path d="M11.9997 13.1716L7.04996 8.22186L5.63574 9.63607L11.9997 16L18.3637 9.63607L16.9495 8.22186L11.9997 13.1716Z" fill="rgba(255,255,255,1)"></path>
+          </svg>
+        </div>
+        <span class="main__scroll-text">Scroll</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" style="position: relative; z-index: 2;" data-aos="fade-right">
+  <div class="section-container">
+    <h2>About Us</h2>
+    <p>
+      College Predictor is a data-driven platform designed to assist students in identifying suitable colleges
+      based on their entrance exam scores such as JEE, CET, NEET, and more. <br><br>
+      By analyzing past cutoff trends and allowing filters like district and seat type, we offer accurate, personalized predictions. <br><br>
+      Our mission is to make the college selection process easy, transparent, and informed. Whether you're planning ahead or
+      exploring options, College Predictor is your trusted companion in shaping a successful academic future.
+    </p>
+  </div>
+</section>
+
+<!-- How to Use Section -->
+<section id="how-to" style="position: relative; z-index: 2;" data-aos="fade-left">
+  <div class="section-container">
+    <h2>How to Use</h2>
+    <p>Using the College Predictor tool is simple, accurate, and efficient. Follow these steps to get the best
+      college recommendations tailored to your exam score:</p>
+    <ul>
+      <li>Navigate to the “Exams” dropdown in the top menu and select your relevant entrance exam (e.g., JEE/CET).</li><br>
+      <li>On the prediction page, choose your district from the dropdown list.</li><br>
+      <li>Select your seat type (such as OPEN, SC, ST, etc.) to filter results accurately.</li><br>
+      <li>Enter your exam score or percentage in the input box provided.</li><br>
+      <li>Click on the “Find Colleges” button.</li>
+    </ul>
+    <p>Get a personalized list of colleges you're likely to get into, based on 10 years of cutoff data, to help you make informed decisions and plan your future wisely..!!</p>
+  </div>
+</section>
+
+<!-- Scroll Animation CSS -->
+<style>
+  .main__scroll-text {
+    color: white;
+    margin-top: 8px;
+    display: block;
+    font-weight: 500;
+  }
+
+  .main__action:hover .main__scroll-box {
+    animation: scroll-down 3s infinite;
+  }
+
+  @keyframes scroll-down {
+    0%, 100% {
+      transform: translateY(0rem);
+      opacity: 1;
+    }
+
+    35% {
+      transform: translateY(1rem);
+      opacity: 0;
+    }
+
+    70% {
+      transform: translateY(-1rem);
+      opacity: 0;
+    }
+  }
+</style>
+
+{% endblock %}

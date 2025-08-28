@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}GATE Cutoff Checker{% endblock %}
+
+{% block content %}
+<style>
+  .jee-form-wrapper {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 80px;
+  }
+
+  .jee-form-container {
+    width: 100%;
+    max-width: 550px;
+    max-height: 80vh;
+    background-color: rgba(255, 254, 254, 0.297);
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+  }
+
+  h2 {
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 20px;
+    color: bisque;
+  }
+
+  .btn-custom {
+    background-color: #FF5733;
+    color: white;
+    font-weight: bold;
+    border: none;
+  }
+
+  .btn-custom:hover {
+    background-color: #e14e2d;
+  }
+
+  .form-label {
+    font-size: 0.7rem;
+    color: bisque;
+  }
+
+  .form-select {
+    font-size: 0.7rem;
+    color: black;
+  }
+
+  .alert {
+    font-size: 0.75rem;
+  }
+</style>
+
+<div class="jee-form-wrapper">
+  <div class="jee-form-container">
+    <h2>🎓 GATE Branch Cutoff Predictor</h2>
+    <form method="POST">
+      <div class="mb-3">
+        <label for="branch" class="form-label">Select GATE Branch</label>
+        <select name="branch" id="branch" class="form-select" required>
+          {% for b in branches %}
+            <option value="{{ b }}">{{ b }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select name="category" id="category" class="form-select" required>
+          <option value="GEN">General</option>
+          <option value="OBC">OBC-NCL / EWS</option>
+          <option value="SC">SC / ST / PwD</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="marks" class="form-label">Your GATE Marks</label>
+        <input type="number" step="0.1" name="marks" class="form-control" required>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-custom">🔍 Check Eligibility</button>
+      </div>
+    </form>
+
+    {% if result %}
+      <div style="margin-top: 25px;" class="alert alert-{{ 'success' if result.eligible else 'danger' }}">
+        <strong>{{ result.branch }}</strong> ({{ result.category }})<br>
+        Your Marks: {{ result.marks }}<br>
+        Cutoff: {{ result.cutoff }}<br>
+        {% if result.eligible %}
+          ✅ You are eligible for this branch.
+        {% else %}
+          ❌ Sorry, your marks are below the cutoff.
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
